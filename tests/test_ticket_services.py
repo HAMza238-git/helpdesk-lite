@@ -1,11 +1,10 @@
-
-import pytest
-from fastapi import HTTPException
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-import app.services.assignment_service as assignment_service
-import app.services.status_service as status_service
+import pytest
+from fastapi import HTTPException
+
+from app.services import assignment_service, status_service
 
 
 def make_session():
@@ -167,9 +166,7 @@ async def test_update_status_success(monkeypatch):
         AsyncMock(return_value=ticket),
     )
 
-    result = await status_service.update_ticket_status(
-        session, 1, "in_progress"
-    )
+    result = await status_service.update_ticket_status(session, 1, "in_progress")
 
     assert result.status == "in_progress"
     assert result.resolved_at is None
@@ -191,9 +188,7 @@ async def test_resolving_ticket_sets_resolved_at(monkeypatch):
         AsyncMock(return_value=ticket),
     )
 
-    result = await status_service.update_ticket_status(
-        session, 1, "resolved"
-    )
+    result = await status_service.update_ticket_status(session, 1, "resolved")
 
     assert result.status == "resolved"
     assert result.resolved_at is not None
@@ -214,9 +209,7 @@ async def test_reopening_ticket_clears_resolved_at(monkeypatch):
         AsyncMock(return_value=ticket),
     )
 
-    result = await status_service.update_ticket_status(
-        session, 1, "in_progress"
-    )
+    result = await status_service.update_ticket_status(session, 1, "in_progress")
 
     assert result.status == "in_progress"
     assert result.resolved_at is None
@@ -248,8 +241,6 @@ async def test_status_change_respects_agent_capacity(monkeypatch):
     )
 
     with pytest.raises(HTTPException) as exc:
-        await status_service.update_ticket_status(
-            session, 1, "in_progress"
-        )
+        await status_service.update_ticket_status(session, 1, "in_progress")
 
     assert exc.value.status_code == 409

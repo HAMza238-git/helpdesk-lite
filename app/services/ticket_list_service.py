@@ -10,6 +10,7 @@ async def get_ticket_list(
     status_filter: str | None,
     priority_filter: str | None,
     assigned_to: int | None,
+    overdue_filter: bool,
     page: int,
     page_size: int,
 ):
@@ -24,6 +25,7 @@ async def get_ticket_list(
         status_filter=status_filter,
         priority_filter=priority_filter,
         assigned_to=assigned_to,
+        overdue_filter=overdue_filter,
         offset=offset,
         limit=page_size,
     )

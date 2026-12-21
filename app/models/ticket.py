@@ -82,7 +82,7 @@ class Ticket(Base):
         back_populates="assigned_tickets",
         foreign_keys=[assigned_to],
     )
-
+    # ambigous key error
     comments: Mapped[list["Comment"]] = relationship(
         back_populates="ticket",
         cascade="all, delete-orphan",

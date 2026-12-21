@@ -35,7 +35,6 @@ async def update_ticket_status(
             status_code=409,
             detail="Invalid status transition",
         )
-
     if new_status == "in_progress" and ticket.assigned_to is not None:
         await get_agent_for_update(session, ticket.assigned_to)
 

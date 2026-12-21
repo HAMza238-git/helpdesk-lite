@@ -22,6 +22,7 @@ async def list_tickets(
     status_filter: str | None,
     priority_filter: str | None,
     assigned_to: int | None,
+    overdue_filter: bool,
     offset: int,
     limit: int,
 ) -> tuple[list[Ticket], int]:
@@ -40,6 +41,17 @@ async def list_tickets(
     if priority_filter:
         query = query.where(Ticket.priority == priority_filter)
         count_query = count_query.where(Ticket.priority == priority_filter)
+
+    if overdue_filter:
+        now = datetime.now(UTC)
+        query = query.where(
+            Ticket.status.in_(["open", "in_progress"]),
+            Ticket.due_at < now,
+        )
+        count_query = count_query.where(
+            Ticket.status.in_(["open", "in_progress"]),
+            Ticket.due_at < now,
+        )
 
     if assigned_to is not None:
         query = query.where(Ticket.assigned_to == assigned_to)
@@ -123,7 +135,7 @@ async def get_overdue_tickets(session: AsyncSession):
     result = await session.execute(
         select(Ticket)
         .where(
-            Ticket.status == "open",
+            Ticket.status.in_(["open", "in_progress"]),
             Ticket.due_at < now,
         )
         .order_by(Ticket.due_at.asc())

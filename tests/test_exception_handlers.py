@@ -1,4 +1,3 @@
-
 import pytest
 from fastapi import Request
 from httpx import ASGITransport, AsyncClient

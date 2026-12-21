@@ -50,6 +50,7 @@ async def get_tickets(
         default=None, alias="status"
     ),
     priority: Literal["low", "medium", "high", "urgent"] | None = None,
+    overdue: bool = Query(default=False),
     assigned_to: int | None = None,
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=10, ge=1, le=100),
@@ -61,6 +62,7 @@ async def get_tickets(
         current_user=current_user,
         status_filter=status_filter,
         priority_filter=priority,
+        overdue_filter=overdue,
         assigned_to=assigned_to,
         page=page,
         page_size=page_size,

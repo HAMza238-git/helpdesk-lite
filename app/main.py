@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-
+from fastapi.middleware.cors import CORSMiddleware
 from app.core.middleware import RequestTrackingMiddleware
 from app.exceptions.handlers import register_exception_handlers
 from app.routers.auth import router as auth_router
@@ -14,6 +14,12 @@ app = FastAPI(
 )
 
 app.add_middleware(RequestTrackingMiddleware)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://localhost:4173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 register_exception_handlers(app)
 app.include_router(auth_router)
 app.include_router(users_router)

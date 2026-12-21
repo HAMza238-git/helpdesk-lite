@@ -21,6 +21,12 @@ async def assign_ticket(
             detail="Ticket not found",
         )
 
+    if ticket.status == "closed":
+        raise HTTPException(
+            status_code=409,
+            detail="You cannot assign a closed ticket",
+        )
+
     agent = await get_agent_for_update(session, agent_id)
 
     if agent is None or agent.role != "agent" or not agent.is_active:

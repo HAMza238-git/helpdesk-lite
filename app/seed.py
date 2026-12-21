@@ -8,6 +8,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from app.core.database import AsyncSessionLocal
+from app.core.security import hash_password
 from app.exceptions.csv_exceptions import InvalidCSVRowError
 from app.models import Ticket, User
 
@@ -75,10 +76,11 @@ async def create_users(session) -> tuple[User, list[User], list[User]]:
             "Users already exist. Clear the database before seeding again."
         )
 
+
     admin = User(
-        name="System Admin",
-        email="admin@example.com",
-        password_hash="$2b$12$replace_with_real_hash",
+        email="admin6@example.com",
+        name="admin",
+        password_hash=hash_password("$2b$12$replace_with_real_hash"),
         role="admin",
     )
 
